@@ -30,7 +30,7 @@ The site's address is `websiteUrl` in `src/brand.json`; `SITE_URL` overrides it.
 
 ## Publishing
 
-Upload `dist/` to any static host. The host should serve `404.html` for missing pages, and `.md` files as `text/markdown; charset=utf-8`.
+Every change on `main` that passes the checks goes online at [songfed.org](https://songfed.org) through GitHub Pages; see `.github/workflows/ci.yml`. You can also upload `dist/` to any other static host. The host should serve `404.html` for missing pages, and `.md` files as `text/markdown; charset=utf-8`.
 
 Search engines get a sitemap, canonical addresses and structured data. AI assistants get `/llms.txt`, `/llms-full.txt` and a Markdown version of each page at `index.md`.
 
