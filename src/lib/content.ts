@@ -2,6 +2,7 @@ import { getCollection } from "astro:content";
 
 import {
   absolute,
+  demoUrl,
   description,
   difference,
   featureGroups,
@@ -56,7 +57,7 @@ export async function homeMarkdown() {
 
 ${tagline}. ${difference}
 
-${name} is in development and has no public release yet. License: ${license}.
+${name} is in development and has no public release yet. [Live demo](${demoUrl}): listen without an account; sign-ups are closed. License: ${license}.
 
 ## Features
 

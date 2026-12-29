@@ -3,7 +3,15 @@ import Letter from "../components/Letter.astro";
 import Player from "../components/Player.astro";
 import Base from "../layouts/Base.astro";
 import shot from "../lib/app.webp";
-import { absolute, description, featureGroups, license, licenseUrl, name } from "../project";
+import {
+  absolute,
+  demoUrl,
+  description,
+  featureGroups,
+  license,
+  licenseUrl,
+  name,
+} from "../project";
 
 const summary = `${name} is open source, self-hosted audio sharing in the style of SoundCloud, with timed comments that travel between servers and followers on Mastodon.`;
 const basics = featureGroups
@@ -51,6 +59,12 @@ const jsonLd = [
         {name} is an open source SoundCloud alternative that you can host yourself. Listeners on
         other servers comment right on your waveform, and people on Mastodon can follow you and
         reply without a new account.
+      </p>
+      <p class="try">
+        <a class="button" href={demoUrl}>
+          Open the live demo
+        </a>
+        <span>Listen without an account. Sign-ups are closed there.</span>
       </p>
       <p class="status">In development. There is no release yet.</p>
     </div>

@@ -7,6 +7,7 @@ import fontUrl from "@fontsource-variable/overpass/files/overpass-latin-wght-nor
 import Logo from "../components/Logo.astro";
 import {
   absolute,
+  demoUrl,
   isPreview,
   license,
   licenseUrl,
@@ -112,6 +113,7 @@ const graph = JSON.stringify({ "@context": "https://schema.org", "@graph": jsonL
           an independent project, not affiliated with SoundCloud.
         </p>
         <p class="foot-links">
+          <a href={demoUrl}>Live demo</a>
           {repositoryUrl && <a href={repositoryUrl}>Source code</a>}
           {markdown && <a href={markdown}>This page as Markdown</a>}
           <a href="/llms.txt">llms.txt</a>

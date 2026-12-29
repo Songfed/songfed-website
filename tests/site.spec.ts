@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 import { HtmlValidate } from "html-validate";
 
-import { featureGroups, name, nav } from "../src/project";
+import { demoUrl, featureGroups, name, nav } from "../src/project";
 
 const paths = ["/", ...nav.map((n) => `/${n.slug}/`)];
 const origin = "https://site.test";
@@ -217,4 +217,22 @@ test("the time in the example reply plays the demo track from there", async ({ p
 test("the site does not compare itself with other projects", async ({ request }) => {
   expect((await request.get("/compare/")).status()).toBe(404);
   expect(await (await request.get("/")).text()).not.toMatch(/Funkwhale|Songhive|Bandwagon/);
+});
+
+test("the live demo is linked from the home page, the footer, the FAQ and llms.txt", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: "Open the live demo" })).toHaveAttribute(
+    "href",
+    demoUrl,
+  );
+  await expect(
+    page.getByRole("contentinfo").getByRole("link", { name: "Live demo" }),
+  ).toBeVisible();
+  await page.goto("/faq/");
+  await expect(page.getByRole("main").getByRole("link", { name: "live demo" })).toBeVisible();
+  for (const path of ["/llms.txt", "/index.md"])
+    expect(await (await request.get(path)).text()).toContain(demoUrl);
 });

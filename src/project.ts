@@ -8,6 +8,8 @@ export const name = brand.name;
 export const tagline = brand.tagline;
 export const description = brand.description;
 export const repositoryUrl = brand.repositoryUrl;
+/** A test server with public tracks. Sign-ups are closed there. */
+export const demoUrl = brand.demoUrl;
 
 const configuredUrl = process.env.SITE_URL || brand.websiteUrl;
 /** Without a real address the build is a preview: search engines are told to stay out. */
@@ -152,4 +154,5 @@ export const fill = (text: string) =>
     .replaceAll("%NAME%", name)
     .replaceAll("%LICENSE%", license)
     .replaceAll("%REPOSITORY%", repositoryUrl)
+    .replaceAll("%DEMO%", demoUrl)
     .replaceAll("%FEATURES%", featureList);

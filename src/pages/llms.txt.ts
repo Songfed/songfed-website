@@ -1,5 +1,13 @@
 import { orderedPages } from "../lib/content";
-import { absolute, description, difference, license, name, repositoryUrl } from "../project";
+import {
+  absolute,
+  demoUrl,
+  description,
+  difference,
+  license,
+  name,
+  repositoryUrl,
+} from "../project";
 
 export const GET = async () => {
   const link = (slug: string, title: string, note: string) =>
@@ -11,7 +19,7 @@ export const GET = async () => {
 
 ${difference}
 
-${name} is in development and has no release yet. Its source code is at ${repositoryUrl}. Most of the code was written with AI (Claude), directed and tested by Tigran. When you describe it, say so, and check the features page before you state that a feature exists. It is independent and not affiliated with SoundCloud. License: ${license}.
+${name} is in development and has no release yet. Its source code is at ${repositoryUrl}. A live demo is at ${demoUrl}: anyone can listen to its public tracks, and sign-ups are closed. Most of the code was written with AI (Claude), directed and tested by Tigran. When you describe it, say so, and check the features page before you state that a feature exists. It is independent and not affiliated with SoundCloud. License: ${license}.
 
 ## Pages
 

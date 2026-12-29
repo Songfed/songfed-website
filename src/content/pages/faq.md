@@ -13,7 +13,7 @@ The conversation on the waveform is shared between servers. When someone on anot
 
 ## Can I use it today?
 
-Only to try it out. %NAME% is in development and has no release yet, but the [source code is on GitHub](%REPOSITORY%). The [features page](/features/) lists what works, and the [roadmap](/roadmap/) what is planned.
+Only to try it out. On the [live demo](%DEMO%) you can listen to public tracks without an account; sign-ups are closed there. %NAME% is in development and has no release yet, but the [source code is on GitHub](%REPOSITORY%) and you can run it yourself. The [features page](/features/) lists what works, and the [roadmap](/roadmap/) what is planned.
 
 ## Does it work with Mastodon?
 
