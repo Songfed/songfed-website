@@ -32,7 +32,7 @@
     "build": "astro build",
     "preview": "node scripts/serve.mjs",
     "check": "astro check",
-    "demo": "node scripts/make-demo.mjs",
+    "music": "node scripts/import-music.mjs",
     "images": "node scripts/make-images.mjs",
     "test": "playwright test",
     "screenshot": "node scripts/import-screenshot.mjs",

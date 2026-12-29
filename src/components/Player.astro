@@ -1,12 +1,21 @@
 ---
-import demo from "../lib/demo.json";
+import music from "../lib/music.json";
 import Letter from "./Letter.astro";
 
+// Creative Commons Attribution: the artist, the source and the license must stay on the page.
+const track = {
+  title: "Night Owl",
+  artist: "Broke For Free",
+  url: "https://freemusicarchive.org/music/Broke_For_Free/Directionless_EP/Broke_For_Free_-_Directionless_EP_-_01_Night_Owl/",
+  license: "CC BY 3.0",
+  licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
+};
 const comments = [
-  { at: 9.4, who: "mira", server: "music.example", text: "That kick coming in" },
-  { at: 18.6, who: "tomas", server: "radio.example", text: "Bass line is so warm" },
-  { at: 26.2, who: "june", server: "label.example", text: "Love the drop-out here" },
-  { at: 41.8, who: "ade", server: "radio.example", text: "Wait, play that again" },
+  // Tomas keeps the color he has in the examples below the player.
+  { at: 18.6, color: "a1", who: "tomas", server: "radio.example", text: "Bass line is so warm" },
+  { at: 60.4, color: "a0", who: "mira", server: "music.example", text: "And then it opens up" },
+  { at: 116, color: "a2", who: "june", server: "label.example", text: "Third time tonight" },
+  { at: 178.4, color: "a3", who: "ade", server: "radio.example", text: "Wait, play that again" },
 ];
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 ---
@@ -14,8 +23,8 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60))
 <section
   class="player"
   aria-label="Demo track"
-  data-duration={demo.duration}
-  data-peaks={demo.peaks.join(",")}
+  data-duration={music.duration}
+  data-peaks={music.peaks.join(",")}
 >
   <div class="player-head">
     <button class="play" type="button" aria-label="Play demo track">
@@ -25,11 +34,15 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60))
       </svg>
     </button>
     <p class="track">
-      <span class="artist">Demo track</span>
-      <span class="title">Second Server</span>
+      <span class="artist">
+        {track.artist}, <a href={track.licenseUrl}>{track.license}</a>
+      </span>
+      <a class="title" href={track.url}>
+        {track.title}
+      </a>
     </p>
     <p class="time">
-      <span class="now">0:00</span> / {clock(demo.duration)}
+      <span class="now">0:00</span> / {clock(music.duration)}
     </p>
   </div>
   <div
@@ -38,20 +51,20 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60))
     tabindex="0"
     aria-label="Position in track"
     aria-valuemin="0"
-    aria-valuemax={Math.round(demo.duration)}
+    aria-valuemax={Math.round(music.duration)}
     aria-valuenow="0"
     aria-valuetext="0:00"
   >
     <canvas aria-hidden="true"></canvas>
   </div>
   <ol class="comments">
-    {comments.map((c, i) => (
+    {comments.map((c) => (
       <li
-        style={`--at:${((c.at / demo.duration) * 100).toFixed(2)}%`}
+        style={`--at:${((c.at / music.duration) * 100).toFixed(2)}%`}
         data-at={c.at}
-        class:list={[c.at / demo.duration > 0.6 && "flip"]}
+        class:list={[c.at / music.duration > 0.6 && "flip"]}
       >
-        <Letter class={`a${i}`}>{c.who[0]!.toUpperCase()}</Letter>
+        <Letter class={c.color}>{c.who[0]!.toUpperCase()}</Letter>
         <span class="bubble">
           <b>
             @{c.who}@{c.server}
@@ -61,10 +74,10 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60))
       </li>
     ))}
   </ol>
-  <audio src="/demo.mp3" preload="none"></audio>
+  <audio src="/music.mp3" preload="none"></audio>
   <noscript>
     <p class="nojs">
-      <a href="/demo.mp3">Listen to the demo track (MP3)</a>
+      <a href="/music.mp3">Listen to the demo track (MP3)</a>
     </p>
   </noscript>
 </section>

@@ -1,6 +1,6 @@
 # Generated files
 package-lock.json
-src/lib/demo.json
+src/lib/music.json
 public/
 .astro/
 dist/

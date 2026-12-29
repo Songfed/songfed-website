@@ -5,7 +5,7 @@ import { chromium } from "@playwright/test";
 import sharp from "sharp";
 
 const { name, tagline } = JSON.parse(readFileSync("src/brand.json", "utf8"));
-const { peaks } = JSON.parse(readFileSync("src/lib/demo.json", "utf8"));
+const { peaks } = JSON.parse(readFileSync("src/lib/music.json", "utf8"));
 // The logo lives in src/lib/mark.svg: a bird in an orange circle.
 const logo = readFileSync("src/lib/mark.svg", "utf8");
 writeFileSync("public/favicon.svg", logo);

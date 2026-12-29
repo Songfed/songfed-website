@@ -42,12 +42,23 @@
   font-weight: 700;
   line-height: var(--lh-heading);
 }
+.track a {
+  color: inherit;
+  white-space: nowrap;
+}
+.track .title {
+  text-decoration: none;
+}
+.track .title:hover {
+  text-decoration: underline;
+}
 .time,
 .track {
   transform: translateY(var(--rise));
 }
 .time {
   margin-left: auto;
+  white-space: nowrap;
   font-size: 0.9375rem;
   font-variant-numeric: tabular-nums;
   color: var(--on-dark-muted);

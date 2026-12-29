@@ -168,7 +168,7 @@ test("the demo player plays, seeks and shows comments", async ({ page }) => {
     .toBeGreaterThan(0);
   await slider.scrollIntoViewIfNeeded();
   const box = (await slider.boundingBox())!;
-  await page.mouse.click(box.x + box.width * 0.4, box.y + box.height / 2);
+  await page.mouse.click(box.x + box.width * 0.1, box.y + box.height / 2);
   await expect(page.locator(".comments li.active")).toContainText("Bass line");
   await page.getByRole("button", { name: "Pause demo track" }).click();
   await slider.press("Home");
@@ -176,7 +176,7 @@ test("the demo player plays, seeks and shows comments", async ({ page }) => {
   await slider.press("ArrowRight");
   await expect(slider).toHaveAttribute("aria-valuetext", "0:05");
   await slider.press("End");
-  await expect(slider).toHaveAttribute("aria-valuetext", "0:48");
+  await expect(slider).toHaveAttribute("aria-valuetext", "3:14");
 });
 
 test("seeking before the first play starts from that point", async ({ page }) => {
@@ -235,4 +235,15 @@ test("the live demo is linked from the home page, the footer, the FAQ and llms.t
   await expect(page.getByRole("main").getByRole("link", { name: "live demo" })).toBeVisible();
   for (const path of ["/llms.txt", "/index.md"])
     expect(await (await request.get(path)).text()).toContain(demoUrl);
+});
+
+test("the player credits the artist and links the license", async ({ page }) => {
+  await page.goto("/");
+  const player = page.getByRole("region", { name: "Demo track" });
+  await expect(player).toContainText("Broke For Free");
+  await expect(player.getByRole("link", { name: "Night Owl" })).toBeVisible();
+  await expect(player.getByRole("link", { name: "CC BY 3.0" })).toHaveAttribute(
+    "href",
+    "https://creativecommons.org/licenses/by/3.0/",
+  );
 });
