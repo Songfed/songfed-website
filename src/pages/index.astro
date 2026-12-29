@@ -1,0 +1,212 @@
+---
+import Letter from "../components/Letter.astro";
+import Player from "../components/Player.astro";
+import Base from "../layouts/Base.astro";
+import shot from "../lib/app.webp";
+import { absolute, description, featureGroups, license, licenseUrl, name } from "../project";
+
+const summary = `${name} is open source, self-hosted audio sharing in the style of SoundCloud, with timed comments that travel between servers and followers on Mastodon.`;
+const basics = featureGroups
+  .filter((g) => g.title !== "Federation")
+  .flatMap((g) => g.features)
+  .filter((f) => f !== featureGroups[0]!.features[0]);
+const jsonLd = [
+  {
+    "@type": "WebSite",
+    "@id": absolute("/#website"),
+    name,
+    url: absolute("/"),
+    description,
+    inLanguage: "en",
+  },
+  {
+    "@type": "SoftwareApplication",
+    "@id": absolute("/#software"),
+    name,
+    url: absolute("/"),
+    description,
+    applicationCategory: "MultimediaApplication",
+    operatingSystem: "Linux, macOS, Windows (Docker)",
+    license: licenseUrl,
+    isAccessibleForFree: true,
+    screenshot: absolute(shot.src),
+    creativeWorkStatus: "In development",
+    featureList: featureGroups.flatMap((g) => g.features.map((f) => `${f.title}`)),
+  },
+];
+---
+
+<Base
+  title={`${name}: open source, federated SoundCloud alternative`}
+  description={summary}
+  path="/"
+  markdown="/index.md"
+  jsonLd={jsonLd}
+  type="website"
+>
+  <div class="hero" id="demo">
+    <div class="wrap">
+      <h1>Comment on the exact second, from another server</h1>
+      <p class="lead">
+        {name} is an open source SoundCloud alternative that you can host yourself. Listeners on
+        other servers comment right on your waveform, and people on Mastodon can follow you and
+        reply without a new account.
+      </p>
+      <p class="status">In development. There is no release yet.</p>
+    </div>
+    <div class="wrap">
+      <Player />
+    </div>
+  </div>
+
+  <section class="wrap" aria-labelledby="travels">
+    <div class="section-head">
+      <h2 id="travels">One comment, in its place everywhere</h2>
+      <p>
+        Tomas listens on radio.example and comments at 0:18. Your track lives on music.example.
+        Nobody has to join the other server.
+      </p>
+    </div>
+    <ul class="places">
+      <li>
+        <h3>On radio.example, where Tomas wrote it</h3>
+        <div class="pinned">
+          <div class="mini" aria-hidden="true"></div>
+          <p>
+            <Letter class="a1">T</Letter>
+            <span>Bass line is so warm</span>
+          </p>
+        </div>
+      </li>
+      <li>
+        <h3>On music.example, where your track lives</h3>
+        <div class="pinned">
+          <div class="mini" aria-hidden="true"></div>
+          <p>
+            <Letter class="a1">T</Letter>
+            <span>
+              Bass line is so warm <span class="from">radio.example</span>
+            </span>
+          </p>
+        </div>
+      </li>
+      <li>
+        <h3>On Mastodon, for people who follow Tomas</h3>
+        <div class="reply">
+          <Letter class="a1">T</Letter>
+          <p>
+            <b>@tomas@radio.example</b>
+            <span>
+              <a href="#demo" data-seek="18.6" aria-label="Play the demo track at 0:18">
+                0:18
+              </a>{" "}
+              Bass line is so warm
+            </span>
+          </p>
+        </div>
+      </li>
+    </ul>
+    <p>
+      <a href="/how-it-works/#how-a-timed-comment-travels">How a timed comment travels</a>
+    </p>
+  </section>
+
+  <section class="wrap mastodon" aria-labelledby="mastodon">
+    <div>
+      <h2 id="mastodon">Your Mastodon followers can press play</h2>
+      <p>
+        Every artist has an address like <strong>@you@music.example</strong>. Anyone on Mastodon can
+        follow it. New tracks arrive in their timeline with a player, and what they do there shows
+        up on your track. We tested follows, replies, favourites and boosts with a real Mastodon 5.0
+        server on a private network. Replies that start with a time are tested with messages in the
+        format Mastodon sends.
+      </p>
+      <p>
+        <a href="/how-it-works/">How audio federation works</a>
+      </p>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">They do this on Mastodon</th>
+          <th scope="col">You get this</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Follow</td>
+          <td>A follower</td>
+        </tr>
+        <tr>
+          <td>Reply</td>
+          <td>A comment</td>
+        </tr>
+        <tr>
+          <td>Reply “1:12 love this”</td>
+          <td>A comment pinned at 1:12</td>
+        </tr>
+        <tr>
+          <td>Favourite</td>
+          <td>A like</td>
+        </tr>
+        <tr>
+          <td>Boost</td>
+          <td>A repost</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="wrap" aria-labelledby="app">
+    <div class="section-head">
+      <h2 id="app">The waveform is the comment section</h2>
+      <p>
+        A track page as visitors see it. The small squares on the waveform are comments, and each
+        one shows which server it came from. The people and numbers shown are demo content.
+      </p>
+    </div>
+    <img
+      class="shot"
+      src={shot.src}
+      width={shot.width}
+      height={shot.height}
+      loading="lazy"
+      decoding="async"
+      alt={`A track page in ${name}: a large waveform with small squares where people commented, the cover art, and a list of comments with their times and servers.`}
+    />
+  </section>
+
+  <section class="wrap" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features">And what you expect from an audio platform</h2>
+      <p>
+        All of this works today and is covered by tests. <a href="/features/">All features</a>,{" "}
+        <a href="/roadmap/">what comes next</a>
+      </p>
+    </div>
+    <ul class="basics">
+      {basics.map((f) => (
+        <li>
+          <b>{f.title}</b>
+          <span>{f.summary}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap host" aria-labelledby="host">
+    <div>
+      <h2 id="host">Your server, two settings</h2>
+      <p>
+        Set your domain and a database password, then start it with Docker. HTTPS certificates are
+        set up for you. You set the rules and you keep the originals.
+      </p>
+      <p>
+        The software is free under the <a href={licenseUrl}>{license}</a> license.{" "}
+        <a href="/self-hosting/">Read the self-hosting guide</a>
+      </p>
+    </div>
+    <pre><code>cp .env.example .env
+docker compose up -d --build</code></pre>
+  </section>
+</Base>

@@ -1,0 +1,53 @@
+.mastodon,
+.host {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem 3.5rem;
+  align-items: center;
+}
+.mastodon p,
+.host p {
+  margin-top: 1rem;
+  color: var(--muted);
+  max-width: 60ch;
+}
+.mastodon strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.mastodon table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.mastodon th,
+.mastodon td {
+  text-align: left;
+  padding: calc(0.75rem + var(--rise)) 1rem calc(0.75rem - var(--rise)) 0;
+  line-height: var(--lh-short);
+  border-bottom: 1px solid var(--line);
+}
+.mastodon th {
+  font-weight: 400;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+.mastodon td {
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+.host pre {
+  margin: 0;
+  padding: 1.5rem;
+  background: var(--bar);
+  color: var(--on-dark);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font:
+    0.9375rem / var(--lh-text) ui-monospace,
+    "SF Mono",
+    Menlo,
+    Consolas,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

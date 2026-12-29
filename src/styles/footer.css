@@ -1,0 +1,35 @@
+footer {
+  border-top: 1px solid var(--line);
+  padding-block: 2rem;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+}
+footer p:first-child {
+  max-width: 60ch;
+}
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  align-items: baseline;
+}
+footer a,
+footer button {
+  color: var(--text);
+}
+footer button {
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}

@@ -1,0 +1,14 @@
+---
+// The letter in a round picture. It is drawn, because browsers round the height of text lines
+// and the letter then sits off the middle. Capitals are 0.7em tall: the baseline is 0.35em below it.
+interface Props {
+  class: string;
+}
+const { class: color } = Astro.props;
+---
+
+<svg class={`avatar ${color}`} viewBox="0 0 100 100" aria-hidden="true">
+  <text x="50" y="67.5" font-size="50" text-anchor="middle" fill="currentColor">
+    <slot />
+  </text>
+</svg>

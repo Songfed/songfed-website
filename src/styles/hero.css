@@ -1,0 +1,23 @@
+.hero {
+  background: var(--hero);
+  color: var(--on-dark);
+  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2.5rem, 5vw, 4rem);
+}
+.hero h1 {
+  font-size: clamp(2.125rem, 1.2rem + 3.9vw, 4.25rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: var(--lh-title);
+  max-width: 22ch;
+}
+.lead {
+  margin-top: 1.5rem;
+  max-width: 60ch;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  color: var(--on-dark);
+}
+.status {
+  margin-top: 1rem;
+  color: var(--on-dark-muted);
+}

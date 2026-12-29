@@ -1,0 +1,61 @@
+.mini {
+  height: 3rem;
+  background: linear-gradient(90deg, var(--accent) 38.6%, var(--text) 38.6%);
+  mask: url("/wave.svg") left bottom / 100% 100% no-repeat;
+}
+.places {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 1.75rem;
+}
+.places > li {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 0.75rem 3.5rem;
+  align-items: center;
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--line);
+}
+.places h3 {
+  font-weight: 600;
+  line-height: var(--lh-short);
+  transform: translateY(var(--rise));
+}
+.pinned p {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0.375rem 0 0 calc(38.6% - 0.75rem);
+  line-height: var(--lh-short);
+}
+.pinned p > :last-child {
+  transform: translateY(var(--rise));
+}
+.pinned .avatar,
+.reply .avatar {
+  flex: none;
+}
+.from {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  margin-left: 0.25rem;
+}
+.reply {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border-radius: 3px;
+}
+.reply b {
+  display: block;
+  font-weight: 600;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.reply p {
+  line-height: 1.5rem;
+  min-width: 0;
+  transform: translateY(var(--rise));
+}

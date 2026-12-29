@@ -1,0 +1,9 @@
+---
+import mark from "../lib/mark.svg?raw";
+import { name } from "../project";
+---
+
+<Fragment
+  set:html={mark.replace("<svg ", '<svg class="mark" width="28" height="28" aria-hidden="true" ')}
+/>
+<span>{name}</span>

@@ -1,0 +1,64 @@
+@media (max-width: 52rem) {
+  .places > li,
+  .mastodon,
+  .host {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .basics {
+    columns: 1;
+  }
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .toc {
+    display: none;
+  }
+  .comments {
+    height: 5.25rem;
+  }
+  .comments li {
+    position: static;
+  }
+  .comments .avatar {
+    position: absolute;
+    top: 0.375rem;
+    left: var(--at);
+  }
+  .bubble,
+  .flip .bubble {
+    position: absolute;
+    top: 2.375rem;
+    left: 0;
+    right: 0;
+    white-space: normal;
+  }
+  .stamp,
+  .from {
+    margin-left: 0;
+  }
+}
+@media (max-width: 40rem) {
+  .bar .logo {
+    width: 100%;
+    padding-block: 0.875rem 0.375rem;
+  }
+  .bar nav {
+    column-gap: 0.625rem;
+    font-size: 0.8125rem;
+  }
+  .bar nav a {
+    padding-block: 0.625rem;
+  }
+}
+/* Keeps the menu on one line on the smallest phones. */
+@media (max-width: 22.4375rem) {
+  .bar nav {
+    column-gap: 0.375rem;
+    font-size: 0.75rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

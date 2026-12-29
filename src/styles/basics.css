@@ -1,0 +1,19 @@
+.basics {
+  list-style: none;
+  padding: 0;
+  columns: 2;
+  column-gap: 3.5rem;
+}
+.basics li {
+  break-inside: avoid;
+  padding-block: 0.875rem;
+  line-height: var(--lh-short);
+  border-top: 1px solid var(--line);
+}
+.basics b {
+  font-weight: 600;
+}
+.basics span {
+  display: block;
+  color: var(--muted);
+}

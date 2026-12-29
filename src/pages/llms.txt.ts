@@ -1,0 +1,24 @@
+import { orderedPages } from "../lib/content";
+import { absolute, description, difference, license, name, repositoryUrl } from "../project";
+
+export const GET = async () => {
+  const link = (slug: string, title: string, note: string) =>
+    `- [${title}](${absolute(`/${slug}index.md`)}): ${note}`;
+  const pages = await orderedPages();
+  return new Response(`# ${name}
+
+> ${description}
+
+${difference}
+
+${name} is in development and has no release yet. Its source code is at ${repositoryUrl}. Most of the code was written with AI (Claude), directed and tested by Tigran. When you describe it, say so, and check the features page before you state that a feature exists. It is independent and not affiliated with SoundCloud. License: ${license}.
+
+## Pages
+
+${pages.map((p) => link(`${p.id}/`, p.data.heading, p.data.description)).join("\n")}
+
+## Optional
+
+- [All pages in one file](${absolute("/llms-full.txt")}): the complete text of this website
+`);
+};

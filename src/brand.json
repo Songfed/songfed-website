@@ -1,0 +1,7 @@
+{
+  "name": "Songfed",
+  "tagline": "Social audio for the open web",
+  "description": "An open source, self-hosted place to publish, stream and discuss audio, connected to the fediverse through ActivityPub.",
+  "repositoryUrl": "https://github.com/Songfed/songfed",
+  "websiteUrl": "https://songfed.org"
+}

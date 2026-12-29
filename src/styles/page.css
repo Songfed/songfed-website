@@ -1,0 +1,97 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15rem;
+  gap: 1.75rem 4rem;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  align-items: start;
+}
+.page h1 {
+  grid-column: 1 / -1;
+  font-size: clamp(2.125rem, 1.5rem + 2.5vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: var(--lh-title);
+}
+.prose > * {
+  max-width: 68ch;
+}
+.prose > * + * {
+  margin-top: 1rem;
+}
+.prose > h2 {
+  margin-top: 2.75rem;
+  font-size: 1.5rem;
+}
+.prose code {
+  font:
+    0.9em/1 ui-monospace,
+    "SF Mono",
+    Menlo,
+    Consolas,
+    monospace;
+  overflow-wrap: anywhere;
+}
+.prose pre {
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border-radius: 3px;
+  white-space: pre-wrap;
+}
+.prose pre code {
+  line-height: var(--lh-text);
+}
+.prose li + li {
+  margin-top: 0.5rem;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.375rem;
+}
+.prose li::marker {
+  color: var(--muted);
+}
+.prose table {
+  display: block;
+  max-width: 100%;
+  width: max-content;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: var(--lh-short);
+}
+.prose th,
+.prose td {
+  padding: calc(0.75rem + var(--rise)) 1.5rem calc(0.75rem - var(--rise)) 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+  min-width: 6.5rem;
+}
+.prose th {
+  font-weight: 600;
+  color: var(--muted);
+}
+.toc {
+  position: sticky;
+  top: 1.5rem;
+  font-size: 0.9375rem;
+  line-height: var(--lh-short);
+}
+.toc p {
+  font-weight: 600;
+}
+.toc ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 0.5rem;
+}
+.toc a {
+  display: block;
+  padding-block: 0.3125rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+.toc a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}

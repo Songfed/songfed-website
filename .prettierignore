@@ -1,0 +1,11 @@
+# Generated files
+package-lock.json
+src/lib/demo.json
+public/
+.astro/
+dist/
+test-results/
+playwright-report/
+
+# Not code: tables and long lines are easier to edit as they are
+**/*.md

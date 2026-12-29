@@ -1,0 +1,118 @@
+:root {
+  color-scheme: light;
+  --page: #fff;
+  --surface: #f5f4f3;
+  --line: #e3e1df;
+  --text: #161413;
+  --muted: #64605d;
+  --accent: #ff4a1c;
+  --accent-text: #cf3208;
+  --bar: #111010;
+  --hero: #1d1b1a;
+  --on-dark: #f4f2f0;
+  --on-dark-muted: #a8a29e;
+  /* Line heights: large titles, headings, short texts and lists, paragraphs. */
+  --lh-title: 1.1;
+  --lh-heading: 1.2;
+  --lh-short: 1.45;
+  --lh-text: 1.6;
+  /* Overpass draws capitals this much above the middle of a line. Rows add it to center their text. */
+  --rise: 0.09em;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #131211;
+    --surface: #1d1b1a;
+    --line: #33302e;
+    --text: #f4f2f0;
+    --muted: #a8a29e;
+    --accent-text: #ff7a57;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #131211;
+  --surface: #1d1b1a;
+  --line: #33302e;
+  --text: #f4f2f0;
+  --muted: #a8a29e;
+  --accent-text: #ff7a57;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 1rem;
+}
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font:
+    400 1.0625rem / var(--lh-text) "Overpass Variable",
+    system-ui,
+    sans-serif;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  line-height: var(--lh-heading);
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.125rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+h3 {
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+p {
+  text-wrap: pretty;
+}
+a {
+  color: var(--accent-text);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.wrap {
+  width: min(100% - 2.5rem, 76rem);
+  margin-inline: auto;
+}
+::selection {
+  background: #cf3208;
+  color: #fff;
+}
+.skip {
+  position: absolute;
+  left: -999rem;
+  background: var(--page);
+  padding: 0.75rem 1rem;
+  z-index: 10;
+}
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+}
