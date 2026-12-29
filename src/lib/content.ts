@@ -9,7 +9,9 @@ import {
   license,
   name,
   nav,
+  releaseUrl,
   tagline,
+  version,
 } from "../project";
 
 /** Splits the FAQ into plain-text questions and answers. */
@@ -57,7 +59,7 @@ export async function homeMarkdown() {
 
 ${tagline}. ${difference}
 
-${name} is in development and has no public release yet. [Live demo](${demoUrl}): listen without an account; sign-ups are closed. License: ${license}.
+${name} has an early release: [version ${version}](${releaseUrl}). [Live demo](${demoUrl}): listen without an account; sign-ups are closed. License: ${license}.
 
 ## Features
 

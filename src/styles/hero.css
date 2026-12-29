@@ -21,6 +21,9 @@
   margin-top: 1rem;
   color: var(--on-dark-muted);
 }
+.status a {
+  color: inherit;
+}
 .button {
   display: inline-block;
   margin-top: 1.75rem;

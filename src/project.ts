@@ -8,6 +8,10 @@ export const name = brand.name;
 export const tagline = brand.tagline;
 export const description = brand.description;
 export const repositoryUrl = brand.repositoryUrl;
+/** The newest release, as in the app's CHANGELOG.md. */
+export const version = brand.version;
+export const release = `Version ${version.replace(/\.0$/, "")}, early release`;
+export const releaseUrl = `${repositoryUrl}/releases/tag/v${version}`;
 /** A test server with public tracks. Sign-ups are closed there. */
 export const demoUrl = brand.demoUrl;
 
@@ -155,4 +159,7 @@ export const fill = (text: string) =>
     .replaceAll("%LICENSE%", license)
     .replaceAll("%REPOSITORY%", repositoryUrl)
     .replaceAll("%DEMO%", demoUrl)
+    .replaceAll("%VERSION%", version)
+    .replaceAll("%RELEASE%", release)
+    .replaceAll("%RELEASEURL%", releaseUrl)
     .replaceAll("%FEATURES%", featureList);

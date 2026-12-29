@@ -11,6 +11,9 @@ import {
   license,
   licenseUrl,
   name,
+  release,
+  releaseUrl,
+  version,
 } from "../project";
 
 const summary = `${name} is open source, self-hosted audio sharing in the style of SoundCloud, with timed comments that travel between servers and followers on Mastodon.`;
@@ -38,7 +41,9 @@ const jsonLd = [
     license: licenseUrl,
     isAccessibleForFree: true,
     screenshot: absolute(shot.src),
-    creativeWorkStatus: "In development",
+    softwareVersion: version,
+    releaseNotes: releaseUrl,
+    creativeWorkStatus: "Early release",
     featureList: featureGroups.flatMap((g) => g.features.map((f) => `${f.title}`)),
   },
 ];
@@ -63,7 +68,9 @@ const jsonLd = [
       <a class="button" href={demoUrl}>
         <span>Open the live demo</span>
       </a>
-      <p class="status">In development. There is no release yet.</p>
+      <p class="status">
+        <a href={releaseUrl}>{release}</a>
+      </p>
     </div>
     <div class="wrap">
       <Player />

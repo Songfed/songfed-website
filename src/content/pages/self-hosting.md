@@ -5,11 +5,11 @@ heading: Self-hosting
 ---
 You can run %NAME% for yourself, for a label or for a whole community. There is no central server to sign up with, and no company between you and your listeners.
 
-%NAME% has no release yet, so expect changes. The steps below install the newest code from GitHub. They have been tested with Docker over HTTPS on a private test address, but not yet on a public domain.
+The steps below install [version %VERSION%](%RELEASEURL%) with Docker. It is an early release, so expect changes. We tested these steps over HTTPS on a private test address. The [live demo](%DEMO%) runs on a public domain and was installed with the guide for [Debian without Docker](%REPOSITORY%/blob/main/docs/DEBIAN.md).
 
 ## What you need
 
-- **A Linux machine with Docker** and its Compose plugin. In a test that uploaded and converted a 460 MB file, the whole stack used about 310 MB of memory at its peak. We suggest 1 GB to run it and 2 GB to build it.
+- **A Linux machine with Docker** and its Compose plugin. In a test that uploaded and converted a 460 MB file, the whole stack used about 310 MB of memory at its peak. We suggest 1 GB.
 - **Disk space.** Allow about 3 GB for the software, plus your audio. Each track is stored twice: the original upload and an MP3 copy for listening.
 - **A domain name** that points to the machine, with ports 80 and 443 open. It becomes part of every account's address. Choose carefully, because other servers remember it and it cannot change later.
 
@@ -18,7 +18,7 @@ You can run %NAME% for yourself, for a label or for a whole community. There is 
 1. Get the code.
 
    ```sh
-   git clone %REPOSITORY%.git
+   git clone --branch v%VERSION% %REPOSITORY%.git
    cd songfed
    ```
 
@@ -28,10 +28,10 @@ You can run %NAME% for yourself, for a label or for a whole community. There is 
    cp .env.example .env
    ```
 
-3. Build and start the server. HTTPS certificates are set up for you.
+3. Download and start the server. It comes as ready-made images for x86 and ARM machines. HTTPS certificates are set up for you.
 
    ```sh
-   docker compose up -d --build
+   docker compose up -d
    ```
 
 4. Create your administrator account. The command prints your password.
@@ -46,10 +46,12 @@ Set `SMTP_URL` in `.env` if you want the server to send email. Without it, peopl
 
 ## Update
 
-Make a backup, run `git pull` to get the new version of the code, and run the start command again. The database is updated when the server starts.
+Read [what changed](%REPOSITORY%/releases) and make a backup. Then get the new version, here 0.2.0 as an example, and start it. The database is updated when the server starts.
 
 ```sh
-docker compose up -d --build
+git fetch --tags
+git checkout v0.2.0
+docker compose up -d
 ```
 
 ## Back up

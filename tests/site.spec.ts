@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 import { HtmlValidate } from "html-validate";
 
-import { demoUrl, featureGroups, name, nav } from "../src/project";
+import { demoUrl, featureGroups, name, nav, release, releaseUrl } from "../src/project";
 
 const paths = ["/", ...nav.map((n) => `/${n.slug}/`)];
 const origin = "https://site.test";
@@ -246,4 +246,14 @@ test("the player credits the artist and links the license", async ({ page }) => 
     "href",
     "https://creativecommons.org/licenses/by/3.0/",
   );
+});
+
+test("the newest release is linked from the home page and named for AI assistants", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: release })).toHaveAttribute("href", releaseUrl);
+  for (const path of ["/llms.txt", "/index.md", "/faq/index.md", "/self-hosting/index.md"])
+    expect(await (await request.get(path)).text()).toContain(releaseUrl);
 });

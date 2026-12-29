@@ -18,6 +18,7 @@ The first test run needs a browser: `npx playwright install chromium`. To use an
 | Change | Place |
 | --- | --- |
 | Name, tagline, website address, repository and demo links | `src/brand.json`, then `npm run images` |
+| Version, after each release of the app | `version` in `src/brand.json` |
 | Logo | `src/lib/mark.svg`, then `npm run images` |
 | App screenshot | `npm run screenshot -- path/to/screenshot.png` |
 | The main difference, as the home page and llms.txt state it | `difference` in `src/project.ts` and `src/pages/index.astro` |
