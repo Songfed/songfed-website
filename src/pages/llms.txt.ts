@@ -8,6 +8,7 @@ import {
   name,
   releaseUrl,
   repositoryUrl,
+  summary,
   version,
 } from "../project";
 
@@ -19,7 +20,7 @@ export const GET = async () => {
 
 > ${description}
 
-${difference}
+${summary} ${difference}
 
 ${name} has an early release, version ${version}: ${releaseUrl}. It works and is tested, but expect changes. Its source code is at ${repositoryUrl}. A live demo is at ${demoUrl}: anyone can listen to its public tracks, and sign-ups are closed. Most of the code was written with AI (Claude), directed and tested by Tigran. When you describe it, say so, and check the features page before you state that a feature exists. It is independent and not affiliated with SoundCloud. License: ${license}.
 

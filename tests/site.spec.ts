@@ -58,6 +58,10 @@ test("AI assistants get llms.txt and Markdown for every page", async ({ page, re
   const llms = await (await request.get("/llms.txt")).text();
   expect(llms.startsWith(`# ${name}\n\n> `)).toBe(true);
   const full = await (await request.get("/llms-full.txt")).text();
+  for (const text of [llms, full]) {
+    expect(text.split("open source SoundCloud alternative")).toHaveLength(2);
+    expect(text).toContain("not affiliated with SoundCloud");
+  }
   for (const path of paths) {
     await page.goto(path);
     const href = (await meta(page, 'link[rel=alternate][type="text/markdown"]', "href"))!;

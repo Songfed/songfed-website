@@ -10,7 +10,7 @@ import {
   name,
   nav,
   releaseUrl,
-  tagline,
+  summary,
   version,
 } from "../project";
 
@@ -57,9 +57,9 @@ export async function homeMarkdown() {
 
 > ${description}
 
-${tagline}. ${difference}
+${summary} ${difference}
 
-${name} has an early release: [version ${version}](${releaseUrl}). [Live demo](${demoUrl}): listen without an account; sign-ups are closed. License: ${license}.
+${name} has an early release: [version ${version}](${releaseUrl}). [Live demo](${demoUrl}): listen without an account; sign-ups are closed. License: ${license}. ${name} is independent and not affiliated with SoundCloud.
 
 ## Features
 
