@@ -91,6 +91,11 @@ export const featureGroups: FeatureGroup[] = [
         title: "RSS feeds",
         summary: "Every artist and every public playlist has a feed with the audio included.",
       },
+      {
+        title: "Player for other websites",
+        summary:
+          "Copy a line of code to put a track or playlist on your own page, with its waveform and comments. Private tracks have no player.",
+      },
     ],
   },
   {
