@@ -21,15 +21,9 @@
   margin-top: 1rem;
   color: var(--on-dark-muted);
 }
-.try {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1rem;
-  margin-top: 1.75rem;
-  color: var(--on-dark-muted);
-}
 .button {
+  display: inline-block;
+  margin-top: 1.75rem;
   padding: 0.75rem 1.25rem;
   border-radius: 3px;
   background: #fff;
@@ -37,6 +31,10 @@
   font-weight: 700;
   line-height: 1.25;
   text-decoration: none;
+}
+.button span {
+  display: block;
+  transform: translateY(var(--rise));
 }
 .button:hover {
   background: #e4e1df;
