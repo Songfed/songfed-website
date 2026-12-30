@@ -46,7 +46,7 @@ Set `SMTP_URL` in `.env` if you want the server to send email. Without it, peopl
 
 ## Update
 
-Read [what changed](%REPOSITORY%/releases) and make a backup. Then get the new version, here 0.2.0 as an example, and start it. The database is updated when the server starts.
+Read [what changed](%REPOSITORY%/releases) and make a backup. Then get the new version, here %VERSION%, and start it. The database is updated when the server starts.
 
 ```sh
 git fetch --tags
