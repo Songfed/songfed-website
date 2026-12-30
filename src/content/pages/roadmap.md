@@ -1,6 +1,6 @@
 ---
 title: Roadmap
-description: What we plan to build next for %NAME%: artist statistics, moving between servers, radio stations and more.
+description: What we plan to build next for %NAME%: lyrics, two-step sign-in, moving between servers, radio stations and more.
 heading: Roadmap
 ---
 We work on small features now. Most of the later ones are bigger and need more time, and sponsorship would help us get to them sooner. None of this is built yet, and the lists are in no fixed order. We give no dates, because we would rather finish something well than on a certain day.
@@ -9,7 +9,6 @@ We work on small features now. Most of the later ones are bigger and need more t
 
 **For musicians**
 
-- Statistics: see plays per day and which tracks do best.
 - Lyrics on a track's page.
 - A support link on your profile, for example to Ko-fi or Liberapay.
 
