@@ -3,7 +3,15 @@ import { expect, type Page, test } from "@playwright/test";
 import { HtmlValidate } from "html-validate";
 
 import { groups, projects } from "../src/comparison";
-import { demoUrl, featureGroups, name, nav, release, releaseUrl } from "../src/project";
+import {
+  demoUrl,
+  featureGroups,
+  name,
+  nav,
+  nextFeatures,
+  release,
+  releaseUrl,
+} from "../src/project";
 
 const paths = ["/", ...nav.map((n) => `/${n.slug}/`)];
 const origin = "https://site.test";
@@ -105,12 +113,18 @@ test("internal links and anchors resolve, and no token is left unfilled", async 
   }
 });
 
-test("every feature is listed", async ({ page }) => {
+test("every feature is listed", async ({ page, request }) => {
   await page.goto("/features/");
-  for (const f of featureGroups.flatMap((g) => g.features))
+  for (const f of [...featureGroups.flatMap((g) => g.features), ...nextFeatures])
     await expect(
       page.getByRole("listitem").filter({ hasText: `${f.title}. ${f.summary}` }),
     ).toHaveCount(1);
+  const home = await (await request.get("/index.md")).text();
+  const [released, next] = home.split("## In the next version");
+  for (const f of nextFeatures) {
+    expect(released).not.toContain(f.title);
+    expect(next).toContain(f.title);
+  }
 });
 
 test("HTML is valid", async ({ request }) => {

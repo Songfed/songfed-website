@@ -38,6 +38,16 @@ It works in the other direction too. Someone on Mastodon can start a reply to yo
 | Favourite | A like |
 | Boost | A repost |
 
+## Acting from the server you are on
+
+You can always search for an artist's address on your own server and follow from there. The next version of %NAME% adds a shorter way:
+
+1. You find a track on a server where you have no account, and open its sign-in page.
+2. You type your own handle, such as `@you@social.example`.
+3. Your own server opens the same artist or track, and you follow, like or comment there.
+
+This works when your server offers it, as Mastodon does. We tested it between %NAME% servers and compared it with Mastodon's source code, but not yet with a running Mastodon.
+
 ## Where the audio lives
 
 The original file stays on the server where it was uploaded, and the artist decides whether listeners can download it. Other servers receive a description of the track and a link to the audio, and some of them keep a cached copy of the media.

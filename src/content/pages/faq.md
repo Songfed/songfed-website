@@ -19,6 +19,18 @@ Yes, on [your own server](/self-hosting/). [Version %VERSION%](%RELEASEURL%) is 
 
 Yes. Someone on Mastodon can follow an artist on a %NAME% server, play tracks in their timeline, and reply, with the reply appearing as a comment on the track. This was tested with a real Mastodon 5.0 server on a private network. GoToSocial and Funkwhale work in part: GoToSocial cannot show tracks, and from Funkwhale you can follow channels but not the other way round.
 
+## Can I follow or comment with the account I already have?
+
+Yes. Search for the artist's address on your own server and follow or reply from there. In the next version there is a shorter way: type your handle on the sign-in page of a %NAME% server, and your own server opens the artist or track. We tested this between %NAME% servers, but not yet with a running Mastodon.
+
+## Can I bring the people I follow?
+
+In the next version, yes. You can import the list of people you follow as a CSV file in the format that Mastodon uses, and export it the same way. Moving a whole account with its followers is [on the roadmap](/roadmap/).
+
+## Can artists see how often they are played?
+
+Each track shows its number of plays. The next version adds a statistics page with plays for each day and the most played tracks, which only the artist sees. It keeps a number for each track and day, and nothing about who listened.
+
 ## Do I need to run a server?
 
 No. You will be able to join a server that someone else runs, in the same way that people join a Mastodon server. Running your own gives you full control over the rules and the storage.

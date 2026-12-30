@@ -136,6 +136,42 @@ export const featureGroups: FeatureGroup[] = [
   },
 ];
 
+/**
+ * Built and tested, but newer than the release above. After the next release, move these into
+ * featureGroups, empty the list, and search the site for "next version".
+ */
+export const nextFeatures: Feature[] = [
+  {
+    title: "Statistics for artists",
+    summary:
+      "Plays for each day and your most played tracks, over 7, 30 or 90 days or 52 weeks. Only you see them. The server keeps a number for each track and day, and nothing about who listened.",
+  },
+  {
+    title: "Use an account from another server",
+    summary:
+      "Type your handle on the sign-in page to follow, like or comment from your own server, if that server supports it.",
+  },
+  {
+    title: "Bring the people you follow",
+    summary:
+      "Import the list of people you follow as a CSV file in the format Mastodon uses, and take it with you the same way.",
+  },
+  {
+    title: "Verified profile links",
+    summary: "A link on your profile gets a check mark when that page links back to you.",
+  },
+  {
+    title: "Muting",
+    summary:
+      "Hide someone from your feed, charts, comments and notifications. Follows stay as they are, and the person is not told.",
+  },
+  {
+    title: "Lists of blocked servers",
+    summary:
+      "Admins can import and export blocked servers as a CSV file in the format Mastodon uses.",
+  },
+];
+
 /** What the home page and llms.txt lead with. Keep it true: it is covered by tests/federation.test.ts. */
 export const difference =
   "Timed comments travel between servers. A comment pinned to a second of a track keeps that second when it comes from another server.";
@@ -151,11 +187,9 @@ export const nav = [
 
 export const absolute = (path: string) => new URL(path, `${siteUrl}/`).href;
 
-const featureList = featureGroups
-  .map(
-    (g) => `## ${g.title}\n\n${g.features.map((f) => `- **${f.title}**. ${f.summary}`).join("\n")}`,
-  )
-  .join("\n\n");
+const listed = (features: Feature[]) =>
+  features.map((f) => `- **${f.title}**. ${f.summary}`).join("\n");
+const featureList = featureGroups.map((g) => `## ${g.title}\n\n${listed(g.features)}`).join("\n\n");
 
 /** Replaces the %TOKENS% used in src/content. */
 export const fill = (text: string) =>
@@ -167,4 +201,5 @@ export const fill = (text: string) =>
     .replaceAll("%VERSION%", version)
     .replaceAll("%RELEASE%", release)
     .replaceAll("%RELEASEURL%", releaseUrl)
-    .replaceAll("%FEATURES%", featureList);
+    .replaceAll("%FEATURES%", featureList)
+    .replaceAll("%NEXT%", listed(nextFeatures));

@@ -91,3 +91,4 @@ Redis is not needed.
 - Decide who can register, and write down your rules.
 - Decide who handles reports, including reports about copyright. Whoever runs the server is responsible for what it hosts.
 - Point an uptime monitor at `/readyz` on your domain. It answers 200 while the server and its database work.
+- In the next version you can import a list of blocked servers as a CSV file in Mastodon's format. Read a list from someone else before you import it: people on your server lose their followers on every server in it.

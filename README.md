@@ -24,6 +24,7 @@ The first test run needs a browser: `npx playwright install chromium`. To use an
 | Mastodon video | `public/mastodon.mp4`, its poster `mastodon.webp` and its captions `mastodon.vtt` |
 | The main difference, as the home page and llms.txt state it | `difference` in `src/project.ts` and `src/pages/index.astro` |
 | Feature list: only what works | `src/project.ts` |
+| Features that are finished but not released | `nextFeatures` in `src/project.ts`; after a release, search the site for "next version" |
 | Plans | `src/content/pages/roadmap.md`, the same text as `ROADMAP.md` of the app |
 | Page text | `src/content/pages/*.md` (`%NAME%` becomes the project name) |
 | Comparison table | `src/comparison.ts`: change `checked` after reading the projects again |
