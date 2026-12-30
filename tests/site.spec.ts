@@ -299,5 +299,9 @@ test("the Mastodon video plays with its captions, and stops the demo track", asy
     .poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime))
     .toBeGreaterThan(0);
   await expect(page.getByRole("button", { name: "Play demo track" })).toBeVisible();
+  await expect(video).toHaveJSProperty("controls", true);
+  await video.evaluate((v: HTMLVideoElement) => (v.currentTime = v.duration - 0.2));
+  await expect(page.getByRole("button", { name: "Play the video" })).toBeVisible();
+  await expect(video).toHaveJSProperty("controls", false);
   expect(await (await request.get("/mastodon.vtt")).text()).toMatch(/^WEBVTT/);
 });

@@ -23,17 +23,30 @@
   background: var(--hero);
   border-radius: 3px;
 }
-.film-play {
-  /* Below the open comment in the poster, which is what the video is about. */
+/* Darkens the first picture, which is full of buttons itself, so that only this one asks for a click. */
+.film-cover {
   position: absolute;
-  top: 70%;
-  left: 50%;
-  translate: -50% -50%;
-  width: 5rem;
-  height: 5rem;
-  border: 3px solid #fff;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: rgb(17 16 16 / 0.64);
+  cursor: pointer;
+  transition: background-color 0.2s ease-out;
 }
-.film-play[hidden] {
+.film-cover:hover {
+  background: rgb(17 16 16 / 0.52);
+}
+.film-cover:hover .play {
+  background: #ff6a42;
+}
+.film-cover .play {
+  width: 6rem;
+  height: 6rem;
+}
+.film-cover[hidden] {
   display: none;
 }
 figcaption {

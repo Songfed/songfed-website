@@ -9,9 +9,13 @@
   .with-phone figure + figure .shot {
     max-width: 18rem;
   }
-  .film-play {
-    width: 3.75rem;
-    height: 3.75rem;
+  .film-cover .play {
+    width: 4rem;
+    height: 4rem;
+  }
+  .film-cover svg {
+    width: 1.875rem;
+    height: 1.875rem;
   }
   .basics {
     columns: 1;

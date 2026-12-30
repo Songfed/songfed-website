@@ -17,10 +17,12 @@
       <track kind="captions" src="/mastodon.vtt" srclang="en" label="English" />
       <a href="/mastodon.mp4">Watch the video (MP4)</a>
     </video>
-    <button type="button" class="play film-play" aria-label="Play the video" hidden>
-      <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true">
-        <path d="M7 4v16l13-8z"></path>
-      </svg>
+    <button type="button" class="film-cover" aria-label="Play the video" hidden>
+      <span class="play">
+        <svg viewBox="0 0 24 24" width="44" height="44" fill="currentColor" aria-hidden="true">
+          <path d="M7 4v16l13-8z"></path>
+        </svg>
+      </span>
     </button>
   </div>
   <figcaption>
@@ -32,14 +34,21 @@
   const frame = document.querySelector(".film-frame")!;
   const video = frame.querySelector("video")!;
   const button = frame.querySelector("button")!;
-  // The large button only starts the video. After that its own controls take over.
-  video.controls = false;
-  button.hidden = false;
+  // The cover starts the video. Then the video's own controls take over, until it ends.
+  const cover = (on: boolean) => {
+    video.controls = !on;
+    button.hidden = !on;
+  };
+  cover(true);
   button.addEventListener("click", () => {
-    video.controls = true;
-    button.hidden = true;
+    cover(false);
     video.focus();
-    void video.play();
+    void video.play().catch(() => cover(true));
+  });
+  video.addEventListener("ended", () => {
+    if (document.fullscreenElement) void document.exitFullscreen();
+    cover(true);
+    video.load(); // Shows the first picture again.
   });
   video.addEventListener("play", () => {
     for (const other of document.querySelectorAll("audio")) other.pause();
