@@ -24,6 +24,8 @@ This is what we plan to build next, in the order we have in mind. None of it is 
 
 - Release a track at a set date and time.
 - Replace the audio of a track and keep its likes and comments.
+- Lyrics on a track's page.
+- A support link on your profile, for example to Ko-fi or Liberapay.
 - Earn money, for example with tips or paid tracks.
 
 ## Later, for listeners
@@ -32,6 +34,8 @@ This is what we plan to build next, in the order we have in mind. None of it is 
 - Notifications by email or on your phone. Today they appear only inside the app.
 - Listen in phone apps that already exist, through the Subsonic API. Many music apps for Android and iPhone support it.
 - Mobile apps. The website already works on phones.
+- Send what you play to ListenBrainz, and later to Last.fm.
+- More languages. The app is ready to be translated.
 
 ## Later, between servers
 
