@@ -30,6 +30,7 @@ This is what we plan to build next, in the order we have in mind. None of it is 
 
 - Private messages.
 - Notifications by email or on your phone. Today they appear only inside the app.
+- Listen in phone apps that already exist, through the Subsonic API. Many music apps for Android and iPhone support it.
 - Mobile apps. The website already works on phones.
 
 ## Later, between servers
