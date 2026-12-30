@@ -3,7 +3,7 @@ title: Roadmap
 description: What we plan to build next for %NAME%: artist statistics, moving between servers, radio stations and more.
 heading: Roadmap
 ---
-We work on small features now. The bigger ones need more time than we have today, so they wait until the project has funding, such as a grant or sponsorship. None of this is built yet, and the lists are in no fixed order. We give no dates, because we would rather finish something well than on a certain day.
+We work on small features now. The bigger ones need more time, so they come later, and sponsorship would help us get to them sooner. None of this is built yet, and the lists are in no fixed order. We give no dates, because we would rather finish something well than on a certain day.
 
 ## Now: small features
 
@@ -30,7 +30,7 @@ We work on small features now. The bigger ones need more time than we have today
 - Keys for third-party apps. The API is already documented.
 - Better support for GoToSocial and Funkwhale, which work in part today.
 
-## With funding: bigger features
+## Later: bigger features
 
 ### Radio
 
