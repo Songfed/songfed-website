@@ -2,7 +2,7 @@
 import feed from "../lib/shots/feed.webp";
 import phone from "../lib/shots/phone.webp";
 import profile from "../lib/shots/profile.webp";
-import upload from "../lib/shots/upload.webp";
+import stats from "../lib/shots/stats.webp";
 import Shot from "./Shot.astro";
 ---
 
@@ -44,11 +44,11 @@ import Shot from "./Shot.astro";
       </figure>
       <figure>
         <Shot
-          src={upload}
+          src={stats}
           sizes="(min-width: 80rem) 37rem, (min-width: 56rem) 50vw, calc(100vw - 2.5rem)"
-          alt="The form for a new track: cover, title, genre, tags, description and license."
+          alt="The statistics page: 6,366 plays in 90 days, with a column for each day."
         />
-        <figcaption>A new track, with its cover, tags and license</figcaption>
+        <figcaption>Statistics for artists, in the next version. Only you see yours</figcaption>
       </figure>
     </div>
   </div>
