@@ -40,13 +40,13 @@ It works in the other direction too. Someone on Mastodon can start a reply to yo
 
 ## Acting from the server you are on
 
-You can always search for an artist's address on your own server and follow from there. The next version of %NAME% adds a shorter way:
+You can always search for an artist's address on your own server and follow from there. There is also a shorter way:
 
 1. You find a track on a server where you have no account, and open its sign-in page.
 2. You type your own handle, such as `@you@social.example`.
 3. Your own server opens the same artist or track, and you follow, like or comment there.
 
-This works when your server offers it, as Mastodon does. We tested it between %NAME% servers and compared it with Mastodon's source code, but not yet with a running Mastodon.
+This works when your server offers it, as Mastodon does. We tested it between %NAME% servers. With a real Mastodon 5.0, each server finds the right page on the other, but we have not followed anyone that way yet.
 
 ## Where the audio lives
 

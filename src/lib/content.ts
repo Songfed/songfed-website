@@ -9,7 +9,6 @@ import {
   license,
   name,
   nav,
-  nextFeatures,
   releaseUrl,
   summary,
   version,
@@ -68,12 +67,6 @@ ${featureGroups
   .flatMap((g) => g.features)
   .map((f) => `- **${f.title}**. ${f.summary}`)
   .join("\n")}
-
-## In the next version
-
-Finished, but not in version ${version}.
-
-${nextFeatures.map((f) => `- **${f.title}**. ${f.summary}`).join("\n")}
 
 ## Pages
 

@@ -21,15 +21,15 @@ Yes. Someone on Mastodon can follow an artist on a %NAME% server, play tracks in
 
 ## Can I follow or comment with the account I already have?
 
-Yes. Search for the artist's address on your own server and follow or reply from there. In the next version there is a shorter way: type your handle on the sign-in page of a %NAME% server, and your own server opens the artist or track. We tested this between %NAME% servers, but not yet with a running Mastodon.
+Yes. Search for the artist's address on your own server and follow or reply from there. There is also a shorter way: type your handle on the sign-in page of a %NAME% server, and your own server opens the artist or track. We tested this between %NAME% servers. With a real Mastodon 5.0, each server finds the right page on the other, but we have not followed anyone that way yet.
 
 ## Can I bring the people I follow?
 
-In the next version, yes. You can import the list of people you follow as a CSV file in the format that Mastodon uses, and export it the same way. Moving a whole account with its followers is [on the roadmap](/roadmap/).
+Yes. You can import the list of people you follow as a CSV file in the format that Mastodon uses, and export it the same way. Moving a whole account with its followers is [on the roadmap](/roadmap/).
 
 ## Can artists see how often they are played?
 
-Each track shows its number of plays. The next version adds a statistics page with plays for each day and the most played tracks, which only the artist sees. It keeps a number for each track and day, and nothing about who listened.
+Each track shows its number of plays. A statistics page also shows plays for each day and the most played tracks, and only the artist sees it. It keeps a number for each track and day, and nothing about who listened.
 
 ## Do I need to run a server?
 

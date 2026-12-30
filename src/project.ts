@@ -26,7 +26,7 @@ export const siteUrl = (configuredUrl || "http://localhost:4321").replace(/\/+$/
 
 export const license = "AGPL-3.0-or-later";
 export const licenseUrl = "https://www.gnu.org/licenses/agpl-3.0.html";
-export const updated = "2026-12-30";
+export const updated = "2027-01-01";
 
 /** Only what works and is covered by tests. Plans go in src/content/pages/roadmap.md. */
 export interface Feature {
@@ -60,6 +60,11 @@ export const featureGroups: FeatureGroup[] = [
         title: "Notifications",
         summary: "See who followed you, liked a track or replied.",
       },
+      {
+        title: "Muting",
+        summary:
+          "Hide someone from your feed, charts, comments and notifications. Follows stay as they are, and the person is not told.",
+      },
     ],
   },
   {
@@ -74,6 +79,16 @@ export const featureGroups: FeatureGroup[] = [
         title: "Mastodon and other apps",
         summary:
           "Tracks are sent as ActivityStreams Audio objects with an audio attachment. People on Mastodon can follow, play, favourite, boost and reply. Tested with Mastodon 5.0 on a private network. GoToSocial and Funkwhale work in part.",
+      },
+      {
+        title: "Use an account from another server",
+        summary:
+          "Type your handle on the sign-in page to follow, like or comment from your own server, if that server supports it.",
+      },
+      {
+        title: "Bring the people you follow",
+        summary:
+          "Import the list of people you follow as a CSV file in the format Mastodon uses, and take it with you the same way.",
       },
     ],
   },
@@ -106,6 +121,15 @@ export const featureGroups: FeatureGroup[] = [
         summary:
           "Copy a line of code to put a track or playlist on your own page, with its waveform and comments. Private tracks have no player.",
       },
+      {
+        title: "Statistics for artists",
+        summary:
+          "Plays for each day and your most played tracks, over 7, 30 or 90 days or 52 weeks. Only you see them. The server keeps a number for each track and day, and nothing about who listened.",
+      },
+      {
+        title: "Verified profile links",
+        summary: "A link on your profile gets a check mark when that page links back to you.",
+      },
     ],
   },
   {
@@ -114,6 +138,11 @@ export const featureGroups: FeatureGroup[] = [
       {
         title: "Moderation",
         summary: "Reports, account suspension, personal blocks and blocks for whole servers.",
+      },
+      {
+        title: "Lists of blocked servers",
+        summary:
+          "Admins can import and export blocked servers as a CSV file in the format Mastodon uses.",
       },
       {
         title: "Storage",
@@ -133,42 +162,6 @@ export const featureGroups: FeatureGroup[] = [
         summary: "Four containers start together, and HTTPS certificates are set up for you.",
       },
     ],
-  },
-];
-
-/**
- * Built and tested, but newer than the release above. After the next release, move these into
- * featureGroups, empty the list, and search the site for "next version".
- */
-export const nextFeatures: Feature[] = [
-  {
-    title: "Statistics for artists",
-    summary:
-      "Plays for each day and your most played tracks, over 7, 30 or 90 days or 52 weeks. Only you see them. The server keeps a number for each track and day, and nothing about who listened.",
-  },
-  {
-    title: "Use an account from another server",
-    summary:
-      "Type your handle on the sign-in page to follow, like or comment from your own server, if that server supports it.",
-  },
-  {
-    title: "Bring the people you follow",
-    summary:
-      "Import the list of people you follow as a CSV file in the format Mastodon uses, and take it with you the same way.",
-  },
-  {
-    title: "Verified profile links",
-    summary: "A link on your profile gets a check mark when that page links back to you.",
-  },
-  {
-    title: "Muting",
-    summary:
-      "Hide someone from your feed, charts, comments and notifications. Follows stay as they are, and the person is not told.",
-  },
-  {
-    title: "Lists of blocked servers",
-    summary:
-      "Admins can import and export blocked servers as a CSV file in the format Mastodon uses.",
   },
 ];
 
@@ -201,5 +194,4 @@ export const fill = (text: string) =>
     .replaceAll("%VERSION%", version)
     .replaceAll("%RELEASE%", release)
     .replaceAll("%RELEASEURL%", releaseUrl)
-    .replaceAll("%FEATURES%", featureList)
-    .replaceAll("%NEXT%", listed(nextFeatures));
+    .replaceAll("%FEATURES%", featureList);
