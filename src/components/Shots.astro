@@ -1,0 +1,55 @@
+---
+import feed from "../lib/shots/feed.webp";
+import phone from "../lib/shots/phone.webp";
+import profile from "../lib/shots/profile.webp";
+import upload from "../lib/shots/upload.webp";
+import Shot from "./Shot.astro";
+---
+
+<section class="wrap" aria-labelledby="looks">
+  <div class="section-head">
+    <h2 id="looks">Familiar from the first minute</h2>
+    <p>
+      A feed, profiles, playlists and a player that keeps going while you browse. In light and dark,
+      on large screens and phones.
+    </p>
+  </div>
+  <div class="shots">
+    <div class="with-phone">
+      <figure>
+        <Shot
+          src={feed}
+          sizes="(min-width: 80rem) 57rem, (min-width: 56rem) 75vw, calc(100vw - 2.5rem)"
+          alt="The feed: tracks from people on three servers, each with its waveform, likes and reposts."
+        />
+        <figcaption>New tracks and reposts from people you follow, on any server</figcaption>
+      </figure>
+      <figure>
+        <Shot
+          src={phone}
+          sizes="(min-width: 80rem) 18rem, (min-width: 56rem) 23vw, 18rem"
+          alt="A track page on a phone, with the cover on top and the waveform below it."
+        />
+        <figcaption>The same track on a phone</figcaption>
+      </figure>
+    </div>
+    <div>
+      <figure>
+        <Shot
+          src={profile}
+          sizes="(min-width: 80rem) 37rem, (min-width: 56rem) 50vw, calc(100vw - 2.5rem)"
+          alt="An artist's profile in dark colors, with tracks, reposts, followers and links."
+        />
+        <figcaption>A profile, in dark</figcaption>
+      </figure>
+      <figure>
+        <Shot
+          src={upload}
+          sizes="(min-width: 80rem) 37rem, (min-width: 56rem) 50vw, calc(100vw - 2.5rem)"
+          alt="The form for a new track: cover, title, genre, tags, description and license."
+        />
+        <figcaption>A new track, with its cover, tags and license</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

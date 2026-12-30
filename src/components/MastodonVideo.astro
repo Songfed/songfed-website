@@ -1,0 +1,47 @@
+---
+// Recorded from two real servers. The words that describe it are in public/mastodon.vtt.
+---
+
+<figure class="film">
+  <div class="film-frame">
+    <video
+      src="/mastodon.mp4"
+      poster="/mastodon.webp"
+      width="1920"
+      height="1086"
+      preload="none"
+      playsinline
+      controls
+      aria-label="A reply written on Mastodon appears on the waveform of a track"
+    >
+      <track kind="captions" src="/mastodon.vtt" srclang="en" label="English" />
+      <a href="/mastodon.mp4">Watch the video (MP4)</a>
+    </video>
+    <button type="button" class="play film-play" aria-label="Play the video" hidden>
+      <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true">
+        <path d="M7 4v16l13-8z"></path>
+      </svg>
+    </button>
+  </div>
+  <figcaption>
+    Mastodon 5.0 on the left, a track on the right, 22 seconds with sound. Recorded on a private
+    network with invented people. Music: Night Owl by Broke For Free, CC BY 3.0.
+  </figcaption>
+</figure>
+<script>
+  const frame = document.querySelector(".film-frame")!;
+  const video = frame.querySelector("video")!;
+  const button = frame.querySelector("button")!;
+  // The large button only starts the video. After that its own controls take over.
+  video.controls = false;
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    video.controls = true;
+    button.hidden = true;
+    video.focus();
+    void video.play();
+  });
+  video.addEventListener("play", () => {
+    for (const other of document.querySelectorAll("audio")) other.pause();
+  });
+</script>

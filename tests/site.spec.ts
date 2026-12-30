@@ -139,7 +139,7 @@ test("HTML is valid", async ({ request }) => {
 });
 
 for (const scheme of ["light", "dark"] as const)
-  for (const width of [320, 390, 768, 1440]) {
+  for (const width of [320, 390, 768, 834, 1440]) {
     test(`accessible and fits at ${width}px in ${scheme}`, async ({ page }) => {
       const errors: string[] = [];
       page.on("console", (m) => {
@@ -284,4 +284,20 @@ test("the newest release is linked from the home page and named for AI assistant
   await expect(page.getByRole("link", { name: release })).toHaveAttribute("href", releaseUrl);
   for (const path of ["/llms.txt", "/index.md", "/faq/index.md", "/self-hosting/index.md"])
     expect(await (await request.get(path)).text()).toContain(releaseUrl);
+});
+
+test("the Mastodon video plays with its captions, and stops the demo track", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Play demo track" }).click();
+  await expect(page.getByRole("button", { name: "Pause demo track" })).toBeVisible();
+  await page.getByRole("button", { name: "Play the video" }).click();
+  const video = page.locator("video");
+  await expect
+    .poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime))
+    .toBeGreaterThan(0);
+  await expect(page.getByRole("button", { name: "Play demo track" })).toBeVisible();
+  expect(await (await request.get("/mastodon.vtt")).text()).toMatch(/^WEBVTT/);
 });

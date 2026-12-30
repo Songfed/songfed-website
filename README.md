@@ -20,7 +20,8 @@ The first test run needs a browser: `npx playwright install chromium`. To use an
 | Name, tagline, website address, repository and demo links | `src/brand.json`, then `npm run images` |
 | Version, after each release of the app | `version` in `src/brand.json` |
 | Logo | `src/lib/mark.svg`, then `npm run images` |
-| App screenshot | `npm run screenshot -- path/to/screenshot.png` |
+| App screenshots | `npm run screenshot -- path/to/screenshot.png feed`; the names are in `src/lib/shots` |
+| Mastodon video | `public/mastodon.mp4`, its poster `mastodon.webp` and its captions `mastodon.vtt` |
 | The main difference, as the home page and llms.txt state it | `difference` in `src/project.ts` and `src/pages/index.astro` |
 | Feature list: only what works | `src/project.ts` |
 | Plans | `src/content/pages/roadmap.md`, the same text as `ROADMAP.md` of the app |
@@ -36,7 +37,7 @@ Every change on `main` that passes the checks goes online at [songfed.org](https
 
 Search engines get a sitemap, canonical addresses and structured data. AI assistants get `/llms.txt`, `/llms-full.txt` and a Markdown version of each page at `index.md`.
 
-The music in the home page player is [Night Owl](https://freemusicarchive.org/music/Broke_For_Free/Directionless_EP/Broke_For_Free_-_Directionless_EP_-_01_Night_Owl/) by Broke For Free, under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), converted to a smaller MP3. It is not covered by this repository's license. To use another track, run `npm run music -- path/to/original.mp3`, then change the credit and the comments in `src/components/Player.astro`.
+The music in the home page player is [Night Owl](https://freemusicarchive.org/music/Broke_For_Free/Directionless_EP/Broke_For_Free_-_Directionless_EP_-_01_Night_Owl/) by Broke For Free, under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), converted to a smaller MP3. It is not covered by this repository's license. To use another track, run `npm run music -- path/to/original.mp3`, then change the credit and the comments in `src/components/Player.astro`. The same track plays in the video `public/mastodon.mp4`; its credit is in `src/components/MastodonVideo.astro`.
 
 ## Written with AI
 

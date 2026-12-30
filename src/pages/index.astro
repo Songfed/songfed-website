@@ -1,8 +1,11 @@
 ---
 import Letter from "../components/Letter.astro";
+import MastodonVideo from "../components/MastodonVideo.astro";
 import Player from "../components/Player.astro";
+import Shot from "../components/Shot.astro";
+import Shots from "../components/Shots.astro";
 import Base from "../layouts/Base.astro";
-import shot from "../lib/app.webp";
+import shot from "../lib/shots/track.webp";
 import {
   absolute,
   demoUrl,
@@ -135,9 +138,8 @@ const jsonLd = [
       <p>
         Every artist has an address like <strong>@you@music.example</strong>. Anyone on Mastodon can
         follow it. New tracks arrive in their timeline with a player, and what they do there shows
-        up on your track. We tested follows, replies, favourites and boosts with a real Mastodon 5.0
-        server on a private network. Replies that start with a time are tested with messages in the
-        format Mastodon sends.
+        up on your track. We tested all of this with a real Mastodon 5.0 server on a private
+        network.
       </p>
       <p>
         <a href="/how-it-works/">How audio federation works</a>
@@ -173,6 +175,7 @@ const jsonLd = [
         </tr>
       </tbody>
     </table>
+    <MastodonVideo />
   </section>
 
   <section class="wrap" aria-labelledby="app">
@@ -183,16 +186,14 @@ const jsonLd = [
         one shows which server it came from. The people and numbers shown are demo content.
       </p>
     </div>
-    <img
-      class="shot"
-      src={shot.src}
-      width={shot.width}
-      height={shot.height}
-      loading="lazy"
-      decoding="async"
-      alt={`A track page in ${name}: a large waveform with small squares where people commented, the cover art, and a list of comments with their times and servers.`}
+    <Shot
+      src={shot}
+      sizes="(min-width: 80rem) 76rem, calc(100vw - 2.5rem)"
+      alt={`A track playing in ${name}. The played half of the waveform is orange, small squares under it mark comments, and one of them is open: “The door!! Please never remove the door.”`}
     />
   </section>
+
+  <Shots />
 
   <section class="wrap" aria-labelledby="features">
     <div class="section-head">

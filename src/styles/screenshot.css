@@ -5,3 +5,54 @@
   border: 1px solid var(--line);
   border-radius: 3px;
 }
+.film,
+.shots figure {
+  margin: 0;
+}
+.film {
+  grid-column: 1 / -1;
+}
+.film-frame {
+  position: relative;
+  display: grid;
+}
+.film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--hero);
+  border-radius: 3px;
+}
+.film-play {
+  /* Below the open comment in the poster, which is what the video is about. */
+  position: absolute;
+  top: 70%;
+  left: 50%;
+  translate: -50% -50%;
+  width: 5rem;
+  height: 5rem;
+  border: 3px solid #fff;
+}
+.film-play[hidden] {
+  display: none;
+}
+figcaption {
+  margin-top: 0.75rem;
+  max-width: 68ch;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: var(--lh-short);
+}
+/* The columns follow the shapes of the pictures, so that both in a row are equally high. */
+.shots {
+  display: grid;
+  gap: 2.5rem 1.5rem;
+}
+.shots > div {
+  display: grid;
+  gap: 2.5rem 1.5rem;
+  grid-template-columns: 1fr 1fr;
+}
+.shots > .with-phone {
+  grid-template-columns: 1.4884fr 0.4621fr;
+}

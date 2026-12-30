@@ -1,8 +1,17 @@
-@media (max-width: 52rem) {
+@media (max-width: 56rem) {
   .places > li,
+  .shots > div,
+  .shots > .with-phone,
   .mastodon,
   .host {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .with-phone figure + figure .shot {
+    max-width: 18rem;
+  }
+  .film-play {
+    width: 3.75rem;
+    height: 3.75rem;
   }
   .basics {
     columns: 1;
