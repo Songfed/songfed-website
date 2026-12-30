@@ -1,0 +1,106 @@
+/* The table is wider than the text, so the page drops its side column. */
+.page:has(.compare) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.page:has(.compare) .toc {
+  display: none;
+}
+.prose > .compare {
+  max-width: none;
+  margin-top: 2rem;
+}
+.compare table {
+  display: table;
+  width: 100%;
+  max-width: none;
+  overflow: visible;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+.compare th,
+.compare td {
+  min-width: 0;
+  padding: calc(0.625rem + var(--rise)) 0.75rem calc(0.625rem - var(--rise));
+  overflow-wrap: break-word;
+}
+.compare thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--page);
+  border-bottom: 2px solid var(--text);
+}
+.compare thead th:first-child,
+.compare tbody th {
+  width: 17rem;
+  padding-left: 0;
+}
+.compare tbody th {
+  font-weight: 400;
+  color: var(--text);
+}
+.compare .group th {
+  padding-top: 2rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+.compare :is(thead th, td):nth-child(2) {
+  background: var(--surface);
+}
+.compare .mark {
+  display: inline-block;
+  font-weight: 700;
+}
+.compare .no .mark,
+.compare .unknown .mark,
+.compare .note {
+  color: var(--muted);
+}
+.compare .yes .mark {
+  color: var(--accent-text);
+}
+.compare .note {
+  display: block;
+  font-size: 0.8125rem;
+}
+.compare .text .note {
+  color: var(--text);
+  font-size: inherit;
+}
+.compare .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* Below this width the table scrolls in its own box, with names and features in view. */
+@media (max-width: 70rem) {
+  .compare {
+    position: relative;
+    max-height: 85vh;
+    max-height: 85svh;
+    overflow: auto;
+    border-block: 1px solid var(--line);
+  }
+  .compare table {
+    width: 62rem;
+  }
+  .compare thead th:first-child,
+  .compare tbody tr:not(.group) th {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 9.5rem;
+    background: var(--page);
+  }
+  .compare thead th:first-child {
+    z-index: 3;
+  }
+  .compare .group th span {
+    position: sticky;
+    left: 0;
+  }
+}

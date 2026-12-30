@@ -57,11 +57,20 @@
     padding-block: 0.625rem;
   }
 }
-/* Keeps the menu on one line on the smallest phones. */
-@media (max-width: 22.4375rem) {
+/* Keeps the menu on one line on most phones, and on two close lines on the smallest. */
+@media (max-width: 26.5rem) {
   .bar nav {
-    column-gap: 0.375rem;
+    column-gap: 0.4375rem;
     font-size: 0.75rem;
+  }
+}
+@media (max-width: 24rem) {
+  .bar nav {
+    column-gap: 1rem;
+    font-size: 0.8125rem;
+  }
+  .bar nav a {
+    padding-block: 0.5rem 0.375rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {

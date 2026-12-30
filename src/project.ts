@@ -24,7 +24,7 @@ export const siteUrl = (configuredUrl || "http://localhost:4321").replace(/\/+$/
 
 export const license = "AGPL-3.0-or-later";
 export const licenseUrl = "https://www.gnu.org/licenses/agpl-3.0.html";
-export const updated = "2026-12-29";
+export const updated = "2026-12-30";
 
 /** Only what works and is covered by tests. Plans go in src/content/pages/roadmap.md. */
 export interface Feature {
@@ -143,6 +143,7 @@ export const nav = [
   { slug: "features", label: "Features" },
   { slug: "roadmap", label: "Roadmap" },
   { slug: "self-hosting", label: "Self-hosting" },
+  { slug: "compare", label: "Compare" },
   { slug: "faq", label: "FAQ" },
 ];
 

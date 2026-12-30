@@ -25,6 +25,7 @@ The first test run needs a browser: `npx playwright install chromium`. To use an
 | Feature list: only what works | `src/project.ts` |
 | Plans | `src/content/pages/roadmap.md`, the same text as `ROADMAP.md` of the app |
 | Page text | `src/content/pages/*.md` (`%NAME%` becomes the project name) |
+| Comparison table | `src/comparison.ts`: change `checked` after reading the projects again |
 | Date shown to search engines | `updated` in `src/project.ts` |
 
 The site's address is `websiteUrl` in `src/brand.json`; `SITE_URL` overrides it. A build without either is a preview: it asks search engines not to index it.

@@ -3,6 +3,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { z } from "astro/zod";
 import { defineCollection } from "astro:content";
 
+import { checked, comparisonHtml, comparisonMarkdown } from "./comparison";
 import { fill } from "./project";
 
 /** Loads the Markdown pages after filling in the project name and feature list. */
@@ -14,7 +15,10 @@ const pages = defineCollection({
       const loadAll = async () => {
         store.clear();
         for (const file of (await readdir(root)).filter((f) => f.endsWith(".md"))) {
-          const raw = fill(await readFile(new URL(file, root), "utf8"));
+          const raw = fill(await readFile(new URL(file, root), "utf8")).replaceAll(
+            "%CHECKED%",
+            checked,
+          );
           const match = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(raw);
           if (!match) throw new Error(`${file} has no front matter`);
           const id = file.replace(/\.md$/, "");
@@ -28,8 +32,8 @@ const pages = defineCollection({
           store.set({
             id,
             data: await parseData({ id, data: fields }),
-            body,
-            rendered: await renderMarkdown(body),
+            body: body.replace("%COMPARISON%", comparisonMarkdown),
+            rendered: await renderMarkdown(body.replace("%COMPARISON%", comparisonHtml)),
           });
         }
       };

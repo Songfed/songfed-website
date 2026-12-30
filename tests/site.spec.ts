@@ -2,6 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 import { HtmlValidate } from "html-validate";
 
+import { groups, projects } from "../src/comparison";
 import { demoUrl, featureGroups, name, nav, release, releaseUrl } from "../src/project";
 
 const paths = ["/", ...nav.map((n) => `/${n.slug}/`)];
@@ -218,8 +219,31 @@ test("the time in the example reply plays the demo track from there", async ({ p
   await expect(page.getByRole("button", { name: "Pause demo track" })).toBeVisible();
 });
 
-test("the site does not compare itself with other projects", async ({ request }) => {
-  expect((await request.get("/compare/")).status()).toBe(404);
+test("the comparison table is complete, in HTML and in Markdown", async ({ page, request }) => {
+  await page.goto("/compare/");
+  const rows = groups.flatMap((g) => g.rows);
+  for (const r of rows) expect(r.cells, r.feature).toHaveLength(projects.length);
+  await expect(page.locator(".compare tbody tr:not(.group)")).toHaveCount(rows.length);
+  await expect(page.locator(".compare thead a")).toHaveText(projects.map((p) => p.name));
+  const markdown = await (await request.get("/compare/index.md")).text();
+  expect(markdown).not.toContain("<table");
+  for (const r of rows) expect(markdown).toContain(`| ${r.feature} | `);
+});
+
+test("column names and features stay in view while the table scrolls", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto("/compare/");
+  const box = page.getByRole("region", { name: "Comparison table" });
+  await box.evaluate((e) => e.scrollTo(400, 900));
+  const frame = (await box.boundingBox())!;
+  for (const link of await box.locator("thead a").all())
+    expect((await link.boundingBox())!.height, "names stay on one line").toBeLessThan(30);
+  const head = (await box.getByRole("columnheader", { name: "Feature" }).boundingBox())!;
+  expect(Math.abs(head.x - frame.x)).toBeLessThan(2);
+  expect(Math.abs(head.y - frame.y)).toBeLessThan(2);
+});
+
+test("the home page does not compare with other projects", async ({ request }) => {
   expect(await (await request.get("/")).text()).not.toMatch(/Funkwhale|Songhive|Bandwagon/);
 });
 
