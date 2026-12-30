@@ -10,6 +10,8 @@ export const description = brand.description;
 /** The plain sentence people search for. Say it once per page. */
 export const summary = `${name} is an open source SoundCloud alternative that you can host yourself.`;
 export const repositoryUrl = brand.repositoryUrl;
+/** Where people ask questions and share ideas. Problems go to the issues. */
+export const discussionsUrl = `${repositoryUrl}/discussions`;
 /** The newest release, as in the app's CHANGELOG.md. */
 export const version = brand.version;
 export const release = `Version ${version.replace(/\.0$/, "")}, early release`;

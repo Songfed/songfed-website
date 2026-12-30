@@ -47,6 +47,10 @@ No. %NAME% is an independent project and is not affiliated with or endorsed by S
 
 Yes. Most of the code was written with AI (Claude), directed and tested by Tigran. The code is public, so anyone can check it, and [problems can be reported on GitHub](%REPOSITORY%/issues).
 
+## Where can I ask a question?
+
+In [Discussions on GitHub](%REPOSITORY%/discussions). You can also share ideas there. You need a GitHub account to write, but not to read.
+
 ## What is it built with?
 
 TypeScript on Node.js, with the Hono web framework, the Fedify library for ActivityPub, PostgreSQL for data and ffmpeg for audio processing.

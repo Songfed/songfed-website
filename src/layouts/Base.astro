@@ -8,6 +8,7 @@ import Logo from "../components/Logo.astro";
 import {
   absolute,
   demoUrl,
+  discussionsUrl,
   isPreview,
   license,
   licenseUrl,
@@ -115,6 +116,7 @@ const graph = JSON.stringify({ "@context": "https://schema.org", "@graph": jsonL
         <p class="foot-links">
           <a href={demoUrl}>Live demo</a>
           {repositoryUrl && <a href={repositoryUrl}>Source code</a>}
+          <a href={discussionsUrl}>Questions and ideas</a>
           {markdown && <a href={markdown}>This page as Markdown</a>}
           <a href="/llms.txt">llms.txt</a>
           <button type="button" id="theme" hidden>
