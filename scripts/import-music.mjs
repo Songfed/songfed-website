@@ -5,7 +5,10 @@ import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 
 const [source] = process.argv.slice(2);
-if (!source) throw new Error("Usage: npm run music -- path/to/original.mp3");
+
+if (!source) {
+  throw new Error("Usage: npm run music -- path/to/original.mp3");
+}
 
 const ffmpeg = (...args) =>
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", source, "-map", "0:a:0", ...args], {
@@ -22,9 +25,11 @@ const count = 480;
 const step = Math.floor(samples.length / count);
 const levels = Array.from({ length: count }, (_, i) => {
   const part = samples.subarray(i * step, (i + 1) * step);
+
   return Math.sqrt(part.reduce((sum, v) => sum + v * v, 0) / step);
 });
 const top = Math.max(...levels);
+
 writeFileSync(
   "src/lib/music.json",
   JSON.stringify({

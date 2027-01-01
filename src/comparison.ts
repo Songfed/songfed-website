@@ -179,15 +179,26 @@ const kinds = {
 } as const;
 
 export function answer(cell: Cell): Answer {
-  if (cell === true) return { kind: "yes", word: "Yes", note: "" };
-  if (cell === false) return { kind: "no", word: "No", note: "" };
+  if (cell === true) {
+    return { kind: "yes", word: "Yes", note: "" };
+  }
+
+  if (cell === false) {
+    return { kind: "no", word: "No", note: "" };
+  }
+
   const mark = kinds[cell[0] as keyof typeof kinds];
-  if (!mark) return { kind: "text", word: "", note: cell };
+
+  if (!mark) {
+    return { kind: "text", word: "", note: cell };
+  }
+
   return { kind: mark[0], word: mark[1], note: cell.slice(2) };
 }
 
 const plain = (cell: Cell) => {
   const { word, note } = answer(cell);
+
   return [word, note].filter(Boolean).join(": ");
 };
 
@@ -207,6 +218,7 @@ const cellHtml = (cell: Cell) => {
   const mark = word
     ? `<span class="mark" aria-hidden="true">${symbols[kind]}</span><span class="sr">${word}${note ? ": " : ""}</span>`
     : "";
+
   return `<td class="${kind}">${mark}${note ? `<span class="note">${note}</span>` : ""}</td>`;
 };
 

@@ -17,6 +17,7 @@ export const GET = async () => {
   const link = (slug: string, title: string, note: string) =>
     `- [${title}](${absolute(`/${slug}index.md`)}): ${note}`;
   const pages = await orderedPages();
+
   return new Response(`# ${name}
 
 > ${description}

@@ -14,21 +14,28 @@ const pages = defineCollection({
       const root = new URL("./src/content/pages/", `file://${process.cwd()}/`);
       const loadAll = async () => {
         store.clear();
+
         for (const file of (await readdir(root)).filter((f) => f.endsWith(".md"))) {
           const raw = fill(await readFile(new URL(file, root), "utf8")).replaceAll(
             "%CHECKED%",
             checked,
           );
           const match = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(raw);
-          if (!match) throw new Error(`${file} has no front matter`);
+
+          if (!match) {
+            throw new Error(`${file} has no front matter`);
+          }
+
           const id = file.replace(/\.md$/, "");
           const fields = Object.fromEntries(
             match[1]!.split("\n").map((line) => {
               const at = line.indexOf(":");
+
               return [line.slice(0, at).trim(), line.slice(at + 1).trim()];
             }),
           );
           const body = match[2]!.trim();
+
           store.set({
             id,
             data: await parseData({ id, data: fields }),
@@ -37,9 +44,12 @@ const pages = defineCollection({
           });
         }
       };
+
       await loadAll();
       watcher?.on("change", (path) => {
-        if (path.includes("content/pages")) void loadAll();
+        if (path.includes("content/pages")) {
+          void loadAll();
+        }
       });
     },
   },

@@ -21,6 +21,7 @@ export const questions = (body: string) =>
     .slice(1)
     .map((part) => {
       const [question = "", ...rest] = part.split("\n");
+
       return {
         question: question.trim(),
         answer: rest
@@ -34,11 +35,18 @@ export const questions = (body: string) =>
 /** Pages in menu order. Fails the build if the menu and the content disagree. */
 export async function orderedPages() {
   const pages = await getCollection("pages");
-  if (pages.length !== nav.length)
+
+  if (pages.length !== nav.length) {
     throw new Error("Every page needs a menu entry in src/project.ts");
+  }
+
   return nav.map(({ slug }) => {
     const page = pages.find((p) => p.id === slug);
-    if (!page) throw new Error(`No content for ${slug}`);
+
+    if (!page) {
+      throw new Error(`No content for ${slug}`);
+    }
+
     return page;
   });
 }
@@ -53,6 +61,7 @@ export const pageMarkdown = (page: {
 
 export async function homeMarkdown() {
   const pages = await orderedPages();
+
   return `# ${name}
 
 > ${description}

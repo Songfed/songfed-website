@@ -39,6 +39,7 @@
     video.controls = !on;
     button.hidden = !on;
   };
+
   cover(true);
   button.addEventListener("click", () => {
     cover(false);
@@ -46,11 +47,16 @@
     void video.play().catch(() => cover(true));
   });
   video.addEventListener("ended", () => {
-    if (document.fullscreenElement) void document.exitFullscreen();
+    if (document.fullscreenElement) {
+      void document.exitFullscreen();
+    }
+
     cover(true);
     video.load(); // Shows the first picture again.
   });
   video.addEventListener("play", () => {
-    for (const other of document.querySelectorAll("audio")) other.pause();
+    for (const other of document.querySelectorAll("audio")) {
+      other.pause();
+    }
   });
 </script>

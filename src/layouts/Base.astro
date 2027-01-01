@@ -133,16 +133,19 @@ const graph = JSON.stringify({ "@context": "https://schema.org", "@graph": jsonL
       const label = () => {
         button.textContent = isDark() ? "Use light theme" : "Use dark theme";
       };
+
       button.hidden = false;
       label();
       system.addEventListener("change", label);
       button.addEventListener("click", () => {
         root.dataset.theme = isDark() ? "light" : "dark";
+
         try {
           localStorage.setItem("theme", root.dataset.theme);
         } catch {
           /* storage may be blocked */
         }
+
         label();
       });
     </script>

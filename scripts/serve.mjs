@@ -24,28 +24,39 @@ const types = {
 const find = async (path) => {
   for (const file of [path, join(path, "index.html")]) {
     const info = await stat(file).catch(() => null);
-    if (info?.isFile()) return { file, size: info.size };
+
+    if (info?.isFile()) {
+      return { file, size: info.size };
+    }
   }
 };
 
 createServer(async (req, res) => {
   let path;
+
   try {
     path = normalize(join(root, decodeURIComponent(new URL(req.url, "http://x").pathname)));
   } catch {
     res.writeHead(400).end();
+
     return;
   }
+
   if (path !== root && !path.startsWith(root + sep)) {
     res.writeHead(403).end();
+
     return;
   }
+
   const hit = await find(path);
   const page = hit ?? (await find(join(root, "404.html")));
+
   if (!page) {
     res.writeHead(404).end();
+
     return;
   }
+
   const headers = {
     "Content-Type": types[extname(page.file)] ?? "application/octet-stream",
     "Accept-Ranges": "bytes",
@@ -53,13 +64,24 @@ createServer(async (req, res) => {
   const range = hit && /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? "");
   const start = range ? Number(range[1]) : 0;
   const end = range && range[2] ? Math.min(Number(range[2]), page.size - 1) : page.size - 1;
+
   if (range && start > end) {
     res.writeHead(416, { "Content-Range": `bytes */${page.size}` }).end();
+
     return;
   }
-  if (range) headers["Content-Range"] = `bytes ${start}-${end}/${page.size}`;
+
+  if (range) {
+    headers["Content-Range"] = `bytes ${start}-${end}/${page.size}`;
+  }
+
   const found = range ? 206 : 200;
+
   res.writeHead(hit ? found : 404, { ...headers, "Content-Length": end - start + 1 });
-  if (req.method === "HEAD") res.end();
-  else createReadStream(page.file, { start, end }).pipe(res);
+
+  if (req.method === "HEAD") {
+    res.end();
+  } else {
+    createReadStream(page.file, { start, end }).pipe(res);
+  }
 }).listen(port, process.env.HOST ?? "127.0.0.1", () => console.log(`http://localhost:${port}`));

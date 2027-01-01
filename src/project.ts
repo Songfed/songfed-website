@@ -20,6 +20,7 @@ export const releaseUrl = `${repositoryUrl}/releases/tag/v${version}`;
 export const demoUrl = brand.demoUrl;
 
 const configuredUrl = process.env.SITE_URL || brand.websiteUrl;
+
 /** Without a real address the build is a preview: search engines are told to stay out. */
 export const isPreview = !configuredUrl;
 export const siteUrl = (configuredUrl || "http://localhost:4321").replace(/\/+$/, "");
